@@ -1,0 +1,186 @@
+.container {
+  max-width: 1000px;
+  margin: 20px auto;
+  background: white;
+  border: 1px solid #ccc;
+  padding: 20px;
+}
+
+.header {
+  background: #4a90e2;
+  color: white;
+  padding: 15px;
+  margin: -20px -20px 20px -20px;
+}
+
+.header h1 {
+  font-size: 24px;
+  margin: 0;
+}
+
+.breadcrumb {
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+.breadcrumb-btn {
+  background: #5ba0f2;
+  border: none;
+  color: white;
+  padding: 5px 10px;
+  cursor: pointer;
+}
+
+.breadcrumb-btn:hover {
+  background: #3a7bc8;
+}
+
+.actions {
+  padding: 15px 0;
+  border-bottom: 1px solid #ddd;
+  margin-bottom: 15px;
+}
+
+.btn {
+  padding: 8px 15px;
+  margin-right: 10px;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.btn-primary {
+  background: #4a90e2;
+  color: white;
+}
+
+.btn-primary:hover {
+  background: #3a7bc8;
+}
+
+.btn-secondary {
+  background: #666;
+  color: white;
+}
+
+.btn-secondary:hover {
+  background: #555;
+}
+
+.btn-back {
+  background: #28a745;
+  color: white;
+}
+
+.btn-back:hover {
+  background: #218838;
+}
+
+.file-list {
+  padding: 10px 0;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 40px;
+  color: #666;
+}
+
+.file-item {
+  padding: 10px;
+  border: 1px solid #ddd;
+  margin-bottom: 8px;
+  background: #f9f9f9;
+  display: flex;
+  align-items: center;
+}
+
+.file-item:hover {
+  background: #f0f0f0;
+}
+
+.folder-item {
+  cursor: pointer;
+}
+
+.item-icon {
+  margin-right: 10px;
+  font-size: 20px;
+}
+
+.item-name {
+  flex: 1;
+  font-weight: normal;
+}
+
+.item-type {
+  font-size: 11px;
+  color: #666;
+  margin-right: 10px;
+}
+
+.item-date {
+  font-size: 11px;
+  color: #999;
+}
+
+.dialog-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.dialog {
+  background: white;
+  padding: 20px;
+  width: 400px;
+  border: 1px solid #ccc;
+}
+
+.dialog-header {
+  margin-bottom: 15px;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.dialog-header h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: #666;
+}
+
+.close-btn:hover {
+  color: #000;
+}
+
+.dialog-body {
+  margin-bottom: 15px;
+}
+
+.input-field {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+}
+
+.dialog-footer {
+  text-align: right;
+}
+

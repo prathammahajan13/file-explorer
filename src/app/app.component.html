@@ -1,0 +1,67 @@
+<div class="container">
+  <div class="header">
+    <h1>File Explorer</h1>
+    <div class="breadcrumb">
+      <button class="breadcrumb-btn" (click)="navigateToRoot()" *ngIf="currentFolderId !== null">
+        Root
+      </button>
+      <span *ngIf="currentFolderId !== null"> / </span>
+      <span>{{ getCurrentPath() }}</span>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="btn btn-primary" (click)="openCreateFolderDialog()">Create Folder</button>
+    <button class="btn btn-secondary" (click)="openCreateFileDialog()">Create File</button>
+    <button class="btn btn-back" (click)="goBack()" *ngIf="currentFolderId !== null">Go Back</button>
+  </div>
+
+  <div class="file-list">
+    <div *ngIf="getCurrentItems().length === 0" class="empty-state">
+      <p>This folder is empty</p>
+    </div>
+    
+    <div *ngFor="let item of getCurrentItems()" 
+         class="file-item" 
+         [class.folder-item]="item.type === 'folder'"
+         (click)="item.type === 'folder' ? openFolder(item.id) : null">
+      <span class="item-icon">{{ item.type === 'folder' ? '📁' : '📄' }}</span>
+      <span class="item-name">{{ item.name }}</span>
+      <span class="item-type">{{ item.type }}</span>
+      <span class="item-date">{{ item.createdAt | date:'short' }}</span>
+    </div>
+  </div>
+</div>
+
+<div class="dialog-overlay" *ngIf="showCreateFolderDialog" (click)="closeDialogs()">
+  <div class="dialog" (click)="$event.stopPropagation()">
+    <div class="dialog-header">
+      <h2>Create Folder</h2>
+      <button class="close-btn" (click)="closeDialogs()">×</button>
+    </div>
+    <div class="dialog-body">
+      <input type="text" [(ngModel)]="newFolderName" placeholder="Folder name" class="input-field" (keyup.enter)="createFolder()">
+    </div>
+    <div class="dialog-footer">
+      <button class="btn btn-secondary" (click)="closeDialogs()">Cancel</button>
+      <button class="btn btn-primary" (click)="createFolder()">Create</button>
+    </div>
+  </div>
+</div>
+
+<div class="dialog-overlay" *ngIf="showCreateFileDialog" (click)="closeDialogs()">
+  <div class="dialog" (click)="$event.stopPropagation()">
+    <div class="dialog-header">
+      <h2>Create File</h2>
+      <button class="close-btn" (click)="closeDialogs()">×</button>
+    </div>
+    <div class="dialog-body">
+      <input type="text" [(ngModel)]="newFileName" placeholder="File name" class="input-field" (keyup.enter)="createFile()">
+    </div>
+    <div class="dialog-footer">
+      <button class="btn btn-secondary" (click)="closeDialogs()">Cancel</button>
+      <button class="btn btn-primary" (click)="createFile()">Create</button>
+    </div>
+  </div>
+</div>
+
